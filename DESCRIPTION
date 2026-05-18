@@ -1,0 +1,48 @@
+Package: cadenza
+Title: Novel Digital Outcome Measures from Remote Patient Monitoring Streams
+Version: 0.1.0
+Authors@R:
+    person("Digital Biomarker & RPM Chapter",
+           email = "dbm-rpm@example.org",
+           role  = c("aut", "cre"))
+Description:
+    cadenza demonstrates an end-to-end, regulatory-aware analytics pipeline
+    for deriving novel digital outcome measures (dOMs) from continuous
+    wearable and smartphone sensor streams typical of decentralized clinical
+    trials and remote patient management. The package implements (1) ingest
+    and quality control of multi-day actigraphy / heart-rate / gait streams,
+    (2) extraction of canonical digital biomarkers (step cadence,
+    inter-stride variability, heart-rate-variability RMSSD, circadian rhythm
+    regularity, daily life-space, nocturnal arousal index), (3) composition
+    of three candidate novel digital outcome measures - Circadian Cadence
+    Index (CCI), Effort-Adjusted Mobility Score (EAMS) and Autonomic
+    Recovery Slope (ARS) - and (4) an analytical & clinical validation
+    layer aligned with the Digital Medicine Society V3 framework
+    (Verification, Analytical Validation, Clinical Validation) to support
+    regulatory and community acceptance.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Depends:
+    R (>= 4.2.0)
+Imports:
+    dplyr,
+    tidyr,
+    tibble,
+    rlang,
+    ggplot2,
+    broom,
+    purrr,
+    stats
+Suggests:
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown,
+    quarto,
+    survival,
+    survminer
+Config/testthat/edition: 3
+URL: https://example.github.io/cadenza/
+BugReports: https://github.com/example/cadenza/issues

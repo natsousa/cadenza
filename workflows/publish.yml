@@ -1,0 +1,65 @@
+name: Publish cadenza report to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/rocker-org/devcontainer/tidyverse:4.4
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: System deps
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends libnlopt-dev make
+
+      - name: R deps
+        run: |
+          Rscript -e 'install.packages(c("broom","ggplot2","tibble","dplyr","tidyr","rlang","purrr","devtools","testthat","usethis","survival","survminer"), repos="https://cloud.r-project.org")'
+          Rscript -e 'install.packages(c("knitr","rmarkdown","xfun"), repos="https://CRAN.R-project.org")'
+
+      - name: Install cadenza package
+        run: Rscript -e 'devtools::install(".", upgrade = FALSE)'
+
+      - name: Run tests
+        run: Rscript -e 'devtools::test(stop_on_failure = TRUE)'
+
+      - name: Render report (via make)
+        run: make report
+
+      - name: Add index.html redirect
+        run: |
+          if [ ! -f _site/index.html ] && [ -f _site/report.html ]; then
+            cp _site/report.html _site/index.html
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

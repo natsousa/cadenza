@@ -1,0 +1,10 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^analysis$
+^_site$
+^Makefile$
+^README\.md$
+^LICENSE$
+^\.github$
+^example devcontainer$
+^\.gitignore$
